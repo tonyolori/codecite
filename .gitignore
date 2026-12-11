@@ -1,0 +1,9 @@
+corpus/eShopOnWeb/
+corpus/sql-server-samples/
+.venv/
+__pycache__/
+.cache/
+.env*
+!.env.example
+*.pyc
+.pytest_cache/

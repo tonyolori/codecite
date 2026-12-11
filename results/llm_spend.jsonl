@@ -1,0 +1,16 @@
+{"ts": "2026-12-11T15:18:12", "model": "deepseek-flash", "purpose": "draft-golden-identifier", "in": 2162, "out": 868, "usd_est": 0.002817, "secs": 4.13}
+{"ts": "2026-12-11T15:18:22", "model": "deepseek-flash", "purpose": "draft-golden-identifier", "in": 2129, "out": 1068, "usd_est": 0.0032, "secs": 9.72}
+{"ts": "2026-12-11T15:18:26", "model": "deepseek-flash", "purpose": "draft-golden-identifier", "in": 3371, "out": 863, "usd_est": 0.003412, "secs": 4.04}
+{"ts": "2026-12-11T15:18:29", "model": "deepseek-flash", "purpose": "draft-golden-identifier", "in": 2502, "out": 491, "usd_est": 0.002233, "secs": 3.08}
+{"ts": "2026-12-11T15:18:34", "model": "deepseek-flash", "purpose": "draft-golden-identifier", "in": 3202, "out": 899, "usd_est": 0.003399, "secs": 4.33}
+{"ts": "2026-12-11T15:18:39", "model": "deepseek-flash", "purpose": "draft-golden-identifier", "in": 1405, "out": 328, "usd_est": 0.001358, "secs": 5.83}
+{"ts": "2026-12-11T15:18:49", "model": "deepseek-flash", "purpose": "draft-golden-conceptual", "in": 1799, "out": 1142, "usd_est": 0.003184, "secs": 9.7}
+{"ts": "2026-12-11T15:19:18", "model": "deepseek-flash", "purpose": "draft-golden-conceptual", "in": 1489, "out": 1083, "usd_est": 0.00291, "secs": 29.3}
+{"ts": "2026-12-11T15:19:38", "model": "deepseek-flash", "purpose": "draft-golden-conceptual", "in": 2430, "out": 922, "usd_est": 0.003059, "secs": 19.13}
+{"ts": "2026-12-11T15:24:14", "model": "deepseek-flash", "purpose": "draft-golden-conceptual", "in": 1887, "out": 1206, "usd_est": 0.003355, "secs": 8.99}
+{"ts": "2026-12-11T15:24:20", "model": "deepseek-flash", "purpose": "draft-golden-conceptual", "in": 1871, "out": 909, "usd_est": 0.002753, "secs": 6.47}
+{"ts": "2026-12-11T15:24:25", "model": "deepseek-flash", "purpose": "draft-golden-conceptual", "in": 768, "out": 475, "usd_est": 0.001334, "secs": 4.81}
+{"ts": "2026-12-11T15:24:32", "model": "deepseek-flash", "purpose": "draft-golden-config", "in": 2986, "out": 1599, "usd_est": 0.004691, "secs": 7.23}
+{"ts": "2026-12-11T15:24:44", "model": "deepseek-flash", "purpose": "draft-golden-config", "in": 2059, "out": 643, "usd_est": 0.002315, "secs": 11.61}
+{"ts": "2026-12-11T15:25:00", "model": "deepseek-flash", "purpose": "draft-golden-config", "in": 2613, "out": 1427, "usd_est": 0.004161, "secs": 15.95}
+{"ts": "2026-12-11T15:25:14", "model": "deepseek-flash", "purpose": "draft-golden-config", "in": 1557, "out": 1015, "usd_est": 0.002809, "secs": 14.17}

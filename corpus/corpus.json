@@ -1,0 +1,23 @@
+{
+  "repos": [
+    {
+      "name": "eShopOnWeb",
+      "url": "https://github.com/dotnet-architecture/eShopOnWeb.git",
+      "sha": "4da8212117e87d808d4bbc7da6286fd2147ce606",
+      "license": "MIT (Copyright (c) .NET Foundation and Contributors)",
+      "root": ".",
+      "exclude": ["wwwroot/lib/", "/Migrations/", ".vscode/", ".devcontainer/", "libman.json", "bundleconfig.json", "compilerconfig.json", "dotnet-tools.json", "abbreviations.json"]
+    },
+    {
+      "name": "WideWorldImporters",
+      "url": "https://github.com/microsoft/sql-server-samples.git",
+      "sha": "9e2be75bdfe696a4c91c09dc24bd4e1dfc125df3",
+      "license": "MIT (Copyright (c) Microsoft Corporation), see license.txt in the repo root",
+      "root": "samples/databases/wide-world-importers/wwi-ssdt",
+      "sparse": ["samples/databases/wide-world-importers/wwi-ssdt/", "/license.txt"],
+      "checkout_dir": "sql-server-samples",
+      "exclude": ["PostDeploymentScripts/"]
+    }
+  ],
+  "extensions": [".cs", ".sql", ".md", ".json", ".yml", ".yaml", ".csproj", ".bicep"]
+}
