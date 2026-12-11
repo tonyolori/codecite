@@ -5,12 +5,12 @@ sha-anchored `repo/path#Lx-Ly@sha` citation built from chunk metadata."""
 
 from __future__ import annotations
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations
 
 from .engine import get_engine
 
-mcp = FastMCP("codecite")
+mcp = MCPServer("codecite", instructions="Read-only search over a pinned C#, SQL and Markdown corpus. Every hit has a repo/path#Lx-Ly@sha citation.")
 RO = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)
 
 
