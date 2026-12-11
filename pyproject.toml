@@ -1,7 +1,7 @@
 [project]
 name = "codecite"
 version = "0.1.0"
-description = "Add your description here"
+description = "Hybrid code + docs retrieval over C#, SQL and Markdown with sha-anchored citations, an ablation eval, an MCP server and a small ask-the-codebase UI"
 readme = "README.md"
 authors = [
     { name = "Tony olori", email = "anthonyolori123@gmail.com" }
