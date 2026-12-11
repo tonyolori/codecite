@@ -44,8 +44,9 @@ def chat(messages: list[dict], *, quality: bool = False, temperature: float = 0.
             r = httpx.post(f"{base}/chat/completions", json=body, headers={"Authorization": f"Bearer {api_key}"}, timeout=180)
             r.raise_for_status()
             break
-        except (httpx.TransportError, httpx.HTTPStatusError):
-            if attempt == 3:
+        except (httpx.TransportError, httpx.HTTPStatusError) as e:
+            retryable = isinstance(e, httpx.TransportError) or e.response.status_code in (429, 500, 502, 503, 504)
+            if attempt == 3 or not retryable:
                 raise
             time.sleep(2 * (attempt + 1))
     data = r.json()

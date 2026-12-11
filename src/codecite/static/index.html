@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>codecite: ask the codebase</title>
+<style>
+  :root { --ink:#1c1f24; --muted:#5d6673; --line:#dfe3e8; --bg:#f6f7f9; --card:#fff; --accent:#1f5fbf; --warn:#9a4b00; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 920px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; font-size: 14px; }
+  form { display:flex; gap:8px; }
+  input[type=text] { flex:1; padding:10px 12px; border:1px solid var(--line); border-radius:6px; font-size:15px; }
+  select, button { padding:9px 12px; border:1px solid var(--line); border-radius:6px; background:#fff; font-size:14px; cursor:pointer; }
+  button.primary { background: var(--accent); color:#fff; border-color: var(--accent); }
+  .examples { margin: 10px 0 24px; font-size: 13px; color: var(--muted); }
+  .examples a { color: var(--accent); cursor:pointer; margin-right: 12px; text-decoration: none; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px 18px; margin-bottom:14px; }
+  .answer { white-space: pre-wrap; }
+  .answer sup a { color: var(--accent); text-decoration:none; font-weight:600; }
+  .note { color: var(--warn); font-size: 13px; margin-bottom: 8px; }
+  .meta { color: var(--muted); font-size: 12px; margin-top: 10px; }
+  .fb { display:flex; gap:8px; margin-top: 12px; align-items:center; }
+  .fb button { font-size:13px; padding:5px 10px; }
+  .src-head { display:flex; justify-content:space-between; gap:10px; align-items:baseline; }
+  .src-head a { font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: var(--accent); word-break: break-all; }
+  .sym { color: var(--muted); font-size: 12px; margin: 2px 0 8px; font-family: ui-monospace, Menlo, monospace; }
+  pre { margin:0; background:#f8f9fb; border:1px solid var(--line); border-radius:6px; padding:8px 0; overflow:auto; max-height: 260px; font: 12px/1.45 ui-monospace, Menlo, monospace; }
+  pre span.ln { display:inline-block; width: 44px; text-align:right; padding-right: 10px; color:#9aa3ae; user-select:none; }
+  .wrong { font-size:12px; padding:3px 8px; white-space: nowrap; }
+  .toast { position: fixed; bottom: 16px; right: 16px; background:#1c1f24; color:#fff; padding:8px 12px; border-radius:6px; font-size:13px; display:none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ask the codebase</h1>
+  <p class="sub">eShopOnWeb (C#) and WideWorldImporters (SQL), pinned commits. Answers cite <code>path#Lx-Ly@sha</code> from chunk metadata. Feedback becomes golden-set candidates.</p>
+  <form id="f">
+    <input id="q" type="text" placeholder="e.g. Where is TransferBasketAsync implemented?" autocomplete="off">
+    <select id="mode" title="retrieval mode">
+      <option value="hybrid">hybrid</option>
+      <option value="bm25">bm25</option>
+      <option value="dense">vector</option>
+      <option value="hybrid_rerank">hybrid + rerank</option>
+    </select>
+    <button class="primary" type="submit">Ask</button>
+  </form>
+  <div class="examples">Try:
+    <a data-q="How does the shop move a guest's basket to the signed-in user?">guest basket</a>
+    <a data-q="Where is the CatalogConnection connection string configured?">connection string</a>
+    <a data-q="What does Website.InsertCustomerOrders do?">InsertCustomerOrders</a>
+  </div>
+  <div id="out"></div>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const $ = (s) => document.querySelector(s);
+let last = null;
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+document.querySelectorAll('.examples a').forEach(a => a.onclick = () => { $('#q').value = a.dataset.q; ask(); });
+$('#f').onsubmit = (e) => { e.preventDefault(); ask(); };
+const params = new URLSearchParams(location.search);
+if (params.get('q')) { $('#q').value = params.get('q'); if (params.get('mode')) $('#mode').value = params.get('mode'); ask(); }
+
+async function ask() {
+  const question = $('#q').value.trim();
+  if (!question) return;
+  $('#out').innerHTML = '<div class="card">Searching…</div>';
+  const r = await fetch('/api/ask', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({question, mode: $('#mode').value})});
+  if (!r.ok) { $('#out').innerHTML = `<div class="card">Error: ${esc(await r.text())}</div>`; return; }
+  last = await r.json();
+  render(last);
+}
+
+function render(d) {
+  let html = '<div class="card">';
+  if (d.answer) {
+    const a = esc(d.answer).replace(/\[(\d+)\]/g, (m, n) => `<sup><a href="#src-${n}">[${n}]</a></sup>`);
+    html += `<div class="answer">${a}</div>`;
+  } else {
+    html += `<div class="note">Answer model ${esc(d.llm)}.</div>`;
+  }
+  html += `<div class="meta">${esc(d.mode)} retrieval · ${d.citations.length} sources · ${d.ms} ms${d.invalid_markers.length ? ' · dropped invalid markers: ' + d.invalid_markers.join(', ') : ''}</div>`;
+  html += `<div class="fb"><button onclick="fb('up')">👍 Helpful</button><button onclick="fb('down')">👎 Not helpful</button></div></div>`;
+  for (const c of d.citations) {
+    const lines = c.snippet.map((t, i) => `<span class="ln">${c.lines[0] + i}</span>${esc(t)}`).join('\n');
+    html += `<div class="card" id="src-${c.n}">
+      <div class="src-head"><a href="${esc(c.url)}" target="_blank" rel="noopener">[${c.n}] ${esc(c.citation)}</a>
+      <button class="wrong" onclick="fb('wrong_citation', '${esc(c.chunk_id)}')">This citation is wrong</button></div>
+      <div class="sym">${esc(c.symbol)}</div><pre>${lines}</pre></div>`;
+  }
+  $('#out').innerHTML = html;
+}
+
+async function fb(signal, chunkId) {
+  if (!last) return;
+  const body = {question: last.question, signal, answer: last.answer, mode: last.mode, citations: last.citations.map(c => ({citation: c.citation, chunk_id: c.chunk_id})), flagged_chunk_id: chunkId || null};
+  const r = await fetch('/api/feedback', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+  const j = await r.json();
+  const t = $('#toast'); t.textContent = r.ok ? `Saved as a golden-set candidate (${j.saved_to})` : 'Could not save feedback'; t.style.display = 'block';
+  setTimeout(() => t.style.display = 'none', 2500);
+}
+</script>
+</body>
+</html>
