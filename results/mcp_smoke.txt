@@ -1,25 +1,5 @@
-                             │ ❱ 87 │   │   return await tool.ru │              
-                             │   88                              │              
-                             │                                   │              
-                             │ /Users/anthony/source/_CLAUDE-WOR │              
-                             │ K-ai-engineer-positioning-2026-12 │              
-                             │ -11/07-projects/codecite/.venv/li │              
-                             │ b/python3.12/site-packages/mcp/se │              
-                             │ rver/mcpserver/tools/base.py:213  │              
-                             │ in run                            │              
-                             │                                   │              
-                             │   210 │   │   │   raise ToolError │              
-                             │   211 │   │   except Exception as │              
-                             │   212 │   │   │   # A crash: the  │              
-                             │ ❱ 213 │   │   │   raise Unexpecte │              
-                             │   214                             │              
-                             ╰───────────────────────────────────╯              
-                             UnexpectedToolError: Error executing               
-                             tool answer_with_citations                         
 tools: [('search_code', True), ('get_chunk', True), ('answer_with_citations', True)]
   eShopOnWeb/src/ApplicationCore/Interfaces/IBasketService.cs#L10-L10@4da8212 Microsoft.eShopWeb.ApplicationCore.Interfaces.IBasketService.TransferBasketAsync {'bm25': 1, 'vector': 1}
   eShopOnWeb/src/ApplicationCore/Services/BasketService.cs#L66-L84@4da8212 Microsoft.eShopWeb.ApplicationCore.Services.BasketService.TransferBasketAsync {'bm25': 2, 'vector': 2}
   eShopOnWeb/tests/UnitTests/ApplicationCore/Services/BasketServiceTests/TransferBasket.cs#L34-L48@4da8212 Microsoft.eShopWeb.UnitTests.ApplicationCore.Services.BasketServiceTests.TransferBasket.InvokesBasketRepositoryFirstOrDefaultAsyncOnceIfAnonymousBasketNotExists {'bm25': 4, 'vector': 3}
 get_chunk: eShopOnWeb/src/ApplicationCore/Interfaces/IBasketService.cs#L10-L10@4da8212
-is_error: True
-Error executing tool answer_with_citations

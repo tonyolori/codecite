@@ -57,7 +57,7 @@ Tools (all read-only):
 - `get_chunk(chunk_id)` returns the full chunk and its citation.
 - `answer_with_citations(question, k=6)` sends the retrieved snippets to DeepSeek. The model may only write `[n]` markers. The server maps each marker to its citation and drops any marker that doesn't match a retrieved chunk. This is the one tool that calls a network API.
 
-`scripts/mcp_smoke.py` starts the server with the official MCP client and calls each tool. Its output is in `results/mcp_smoke.txt`.
+`scripts/mcp_smoke.py` starts the server with the official MCP client, lists the tools and calls `search_code` and `get_chunk`. Its output is in `results/mcp_smoke.txt`. Add `--answer` to also call `answer_with_citations`; that needs a DeepSeek key.
 
 ## Ask the codebase (web UI)
 
@@ -65,7 +65,7 @@ Tools (all read-only):
 
 FastAPI serves one HTML page. You ask a question, pick the retrieval mode, and get an answer with `[n]` markers. Each source card links to `path#Lx-Ly@sha` on GitHub and shows the cited lines. The thumbs up/down buttons and the "This citation is wrong" button append a row to `feedback/candidates.jsonl`. Those rows are candidates for the golden set, so the eval grows from real use. A person still reviews each one before it is added.
 
-If the LLM call fails (no key, no balance, network down), the page says so and still shows the retrieved sources. The screenshot above shows that mode: the DeepSeek balance ran out before I took it.
+If the LLM call fails (no key, no balance, network down), the page says so and still shows the retrieved sources. The screenshot above shows that mode: it was taken without a working DeepSeek key, so it shows retrieval only.
 
 ## Design decisions
 
@@ -79,7 +79,7 @@ If the LLM call fails (no key, no balance, network down), the page says so and s
 ## Limitations
 
 - **Small golden set, single annotator.** 127 questions, drafted by an LLM from the gold chunks and reviewed by me. That wording bias favours lexical retrieval, and the identifier slice is near ceiling (see `golden/README.md`). The cross-file flow and "who writes table X" classes from the original plan aren't built yet.
-- **Answer quality isn't measured.** The eval covers retrieval only. The answer tool was exercised with a fake LLM in tests. The one live call through MCP failed with "insufficient balance", so no end-to-end answer has been judged.
+- **Answer quality isn't measured.** The eval covers retrieval only. The answer tool is covered by tests with a fake LLM, but no live end-to-end answer has been run or judged yet. That's the next step.
 - **No index persistence or incremental updates.** The index is rebuilt in memory on start. With embeddings cached on disk that takes under a second plus model load. No staleness check against HEAD is implemented yet.
 - **SQL parsing is regex over `GO` batches.** It handles one object per batch, as in SSDT projects. Dynamic SQL and PL/SQL bodies are not handled.
 - **Only one re-ranker tried**, and it's a general web model. A code-trained cross-encoder may behave differently.
