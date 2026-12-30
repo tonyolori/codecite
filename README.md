@@ -1,5 +1,7 @@
 # codecite
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/tonyolori-codecite-ny4msh?v=57aa92b0f96c2937470e8958e2f6c008)](https://m8ven.ai/mcp/tonyolori-codecite-ny4msh?s=readme)
+
 Search a C# + SQL codebase by exact identifier or by plain question, and get answers that cite `repo/path#Lx-Ly@sha`. The citations come from chunk metadata, never from the model.
 
 At Stanbic IBTC I built a RAG knowledge base over code, docs and stored procedures for the engineering team. This is a public rebuild of its patterns (structure-aware chunking, hybrid retrieval, cited answers, a golden-set eval) on public code, with the numbers published. No bank code, names or questions are used.
